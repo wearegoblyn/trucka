@@ -1,6 +1,9 @@
 ---
 import flutedEscrowSellers from "../assets/fluted-escrow-sellers.jpg";
+import flutedSellOptions from "../assets/fluted-sell-options.jpg";
 import EscrowProcessBand from "../components/EscrowProcessBand.astro";
+import FlutedGlassBand from "../components/FlutedGlassBand.astro";
+import FlutedGlassCard from "../components/FlutedGlassCard.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import ScrollStatementBand from "../components/ScrollStatementBand.astro";
 import SphericalCarousel from "../components/SphericalCarousel.astro";
@@ -10,7 +13,8 @@ import Layout from "../layouts/Layout.astro";
 
 const sellOptions = [
   {
-    title: "Option A — Sell to us now",
+    label: "Option A",
+    title: "Sell to us now",
     bullets: [
       "Cash offer after file review",
       "Close in days, not months",
@@ -20,7 +24,8 @@ const sellOptions = [
       "Carrier Exchange buys the company directly. You know who the buyer is before you choose.",
   },
   {
-    title: "Option B — List with us",
+    label: "Option B",
+    title: "List with us",
     bullets: [
       "Shown to vetted, funded buyers",
       "Possibly a higher price",
@@ -62,35 +67,42 @@ const confidentialityGuarantees = [
     </div>
   </section>
 
-  <section class="section-pad border-y border-border-subtle bg-surface-card" data-reveal-root>
-    <div class="page-wrap flex flex-col gap-8">
-      <SplitHeading class="heading-section" text="Two ways to sell. You pick." />
+  <FlutedGlassBand image={flutedSellOptions} tone="seller">
+    <SplitHeading
+      class="heading-section text-white! [text-shadow:0_2px_18px_rgb(10_14_20_/_0.45)]"
+      text="Two ways to sell. You pick."
+    />
 
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7" data-stagger-group>
-        {sellOptions.map((option, index) => (
-          <article class="card-seller flex flex-col justify-between gap-6" style={`--i: ${index}`}>
-            <div class="flex flex-col gap-5">
-              <h3 class="font-serif text-[24px] font-normal leading-snug text-seller-accent sm:text-[26px]">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7" data-stagger-group>
+      {sellOptions.map((option, index) => (
+        <FlutedGlassCard tone="seller" index={index}>
+          <div class="flex flex-col gap-5 pb-3">
+            <div class="flex flex-col gap-1.5">
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#a7d2ff]">
+                {option.label}
+              </span>
+              <h3 class="font-serif text-[24px] font-normal leading-snug text-white sm:text-[26px]">
                 {option.title}
               </h3>
-              <ul class="flex flex-col gap-3">
-                {option.bullets.map((bullet) => (
-                  <li class="flex items-start gap-3 text-[15px] leading-relaxed text-text-primary">
-                    <span class="mt-2 size-1.5 shrink-0 rounded-full bg-seller-accent" aria-hidden="true"></span>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            <p class="mt-auto border-t border-seller-accent/15 pt-4 text-sm leading-relaxed text-text-secondary">
-              {option.footnote}
-            </p>
-          </article>
-        ))}
-      </div>
+            <ul class="flex flex-col gap-3">
+              {option.bullets.map((bullet) => (
+                <li class="flex items-start gap-3 text-[15px] leading-relaxed text-[#eef3f9]/92">
+                  <span class="mt-2 size-1.5 shrink-0 rounded-full bg-[#a7d2ff]" aria-hidden="true"></span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p class="mt-auto border-t border-white/15 pt-4 text-sm leading-relaxed text-[#eef3f9]/78">
+            {option.footnote}
+          </p>
+        </FlutedGlassCard>
+      ))}
     </div>
-  </section>
+  </FlutedGlassBand>
 
   <section class="section-pad bg-velocity-wash" data-reveal-root>
     <div class="page-wrap">
