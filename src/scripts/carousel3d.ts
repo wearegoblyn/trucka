@@ -142,7 +142,15 @@ function initSphericalCarousel(root: HTMLElement) {
   const render = () => {
     const widthScale = clamp(stageWidth / 1160, 0.44, 1.08);
     const depthScale = clamp(stageWidth / 1080, 0.48, 1.05);
-    const effStepDeg = stageWidth < 640 ? Math.max(cfg.stepDeg, 31) : cfg.stepDeg;
+    const effStepDeg = cfg.stepDeg;
+    const measuredCardWidth = cards[0].offsetWidth;
+    const cardWidth =
+      measuredCardWidth > 0
+        ? measuredCardWidth
+        : clamp(stageWidth * 0.76, 272, 336);
+    const sinStep = Math.max(0.15, Math.sin((effStepDeg * Math.PI) / 180));
+    const minGap = stageWidth < 640 ? 18 : 24;
+    const minRx = ((cardWidth + minGap) * 1.04) / sinStep;
 
     const closestVisualIdx = ((Math.round(pos) % M) + M) % M;
     const closestUniqueIdx = closestVisualIdx % N;
@@ -166,7 +174,7 @@ function initSphericalCarousel(root: HTMLElement) {
       if (cfg.variant === "spherical") {
         const thetaDeg = d * effStepDeg;
         const theta = (thetaDeg * Math.PI) / 180;
-        const rx = cfg.radiusX * widthScale;
+        const rx = Math.max(cfg.radiusX * widthScale, minRx);
         const rz = cfg.radiusZ * depthScale;
         const ryDrop = cfg.arcDrop * depthScale;
 
@@ -215,7 +223,7 @@ function initSphericalCarousel(root: HTMLElement) {
         const thetaDeg = d * effStepDeg;
         const theta = (thetaDeg * Math.PI) / 180;
 
-        x = cfg.radiusX * 0.88 * widthScale * Math.sin(theta);
+        x = Math.max(cfg.radiusX * 0.88 * widthScale, minRx) * Math.sin(theta);
         z =
           -180 * depthScale +
           Math.min(200, cfg.radiusZ * 0.34 * depthScale * (1 - Math.cos(theta)));

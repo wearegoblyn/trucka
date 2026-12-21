@@ -631,8 +631,6 @@ html.js .scroll-fill-word::selection {
   position: relative;
   width: 100%;
   height: 286px;
-  perspective: var(--carousel-perspective, 1650px);
-  perspective-origin: 50% 50%;
   touch-action: pan-y;
   cursor: default;
 }
@@ -652,8 +650,8 @@ html.js .scroll-fill-word::selection {
 .spherical-camera {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  will-change: transform;
+  perspective: var(--carousel-perspective, 1650px);
+  perspective-origin: 50% 50%;
 }
 
 .spherical-floor-glow {
@@ -680,7 +678,6 @@ html.js .scroll-fill-word::selection {
   top: 50%;
   width: clamp(272px, 76vw, 336px);
   height: 196px;
-  transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform, opacity, filter;
