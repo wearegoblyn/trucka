@@ -6,7 +6,11 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://velocitystrategic.com',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/carousel-lab'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

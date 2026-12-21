@@ -1,0 +1,168 @@
+---
+import { site } from "../data/content";
+
+interface Props {
+  defaultTab?: "seller" | "buyer";
+  idPrefix?: string;
+  endpoint?: string;
+  reveal?: boolean;
+}
+
+const {
+  defaultTab = "seller",
+  idPrefix = "quote",
+  endpoint,
+  reveal = true,
+} = Astro.props;
+
+const isBuyer = defaultTab === "buyer";
+---
+
+<div
+  class="overflow-hidden rounded-[28px] border border-border-subtle bg-surface-card shadow-[0_14px_38px_rgb(16_21_28_/_0.07)]"
+  data-quote-widget
+  data-kind={defaultTab}
+  data-endpoint={endpoint}
+  data-reveal={reveal ? "" : undefined}
+  data-reveal-delay={reveal ? "2" : undefined}
+>
+  <div class="grid grid-cols-2 border-b border-border-subtle bg-background" role="tablist" aria-label="Inquiry type" data-tabs-bar>
+    <button
+      type="button"
+      role="tab"
+      data-tab="seller"
+      aria-selected={!isBuyer ? "true" : "false"}
+      class="cursor-pointer border-b-2 border-transparent py-3.5 text-[15px] font-semibold text-text-secondary transition-fast aria-selected:border-seller-accent aria-selected:bg-[#eff7ff] aria-selected:text-seller-accent"
+    >
+      I'm selling
+    </button>
+    <button
+      type="button"
+      role="tab"
+      data-tab="buyer"
+      aria-selected={isBuyer ? "true" : "false"}
+      class="cursor-pointer border-b-2 border-transparent py-3.5 text-[15px] font-semibold text-text-secondary transition-fast aria-selected:border-buyer-accent aria-selected:bg-[#f0faf5] aria-selected:text-buyer-accent"
+    >
+      I'm buying
+    </button>
+  </div>
+
+  <form class="flex flex-col gap-3.5 p-6 sm:p-7" novalidate data-form-el>
+    <div class="flex flex-col gap-1">
+      <h3 class="font-serif text-[22px] font-normal leading-snug text-text-primary" data-head>
+        {isBuyer ? "Submit an MC for review" : "Get a number on your company."}
+      </h3>
+      <p class="text-sm leading-relaxed text-text-secondary" data-sub>
+        {isBuyer
+          ? "Or tell us what you need to access vetted listings."
+          : "We review the MC and reply within one business day."}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
+      <label class="flex flex-col gap-1.5 text-[13px] font-medium text-text-primary" for={`${idPrefix}-name`}>
+        <span>Name</span>
+        <input
+          id={`${idPrefix}-name`}
+          class="v-input"
+          type="text"
+          name="name"
+          autocomplete="name"
+          placeholder="Full name"
+          required
+        />
+      </label>
+      <label class="flex flex-col gap-1.5 text-[13px] font-medium text-text-primary" for={`${idPrefix}-phone`}>
+        <span>Phone</span>
+        <input
+          id={`${idPrefix}-phone`}
+          class="v-input"
+          type="tel"
+          name="phone"
+          autocomplete="tel"
+          placeholder="(407) 555-0192"
+          required
+        />
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
+      <label class="flex flex-col gap-1.5 text-[13px] font-medium text-text-primary" for={`${idPrefix}-email`}>
+        <span>Email</span>
+        <input
+          id={`${idPrefix}-email`}
+          class="v-input"
+          type="email"
+          name="email"
+          autocomplete="email"
+          placeholder="you@company.com"
+          required
+        />
+      </label>
+      <label class="flex flex-col gap-1.5 text-[13px] font-medium text-text-primary" for={`${idPrefix}-mc`}>
+        <span data-mc-label>{isBuyer ? "MC number, if you have one in mind" : "MC number"}</span>
+        <input
+          id={`${idPrefix}-mc`}
+          class="v-input"
+          type="text"
+          name="mc"
+          inputmode="numeric"
+          placeholder={isBuyer ? "Optional" : "e.g. 1586626"}
+        />
+      </label>
+    </div>
+
+    <label class="flex flex-col gap-1.5 text-[13px] font-medium text-text-primary" for={`${idPrefix}-extra`}>
+      <span data-extra-label>{isBuyer ? "Budget" : "Timeline"}</span>
+      <select id={`${idPrefix}-extra`} class="v-input" name="extra" data-extra-select>
+        {isBuyer ? (
+          <>
+            <option value="Under $10,000">Under $10,000</option>
+            <option value="$10,000 to $20,000">$10,000 to $20,000</option>
+            <option value="$20,000 to $35,000">$20,000 to $35,000</option>
+            <option value="Over $35,000">Over $35,000</option>
+          </>
+        ) : (
+          <>
+            <option value="As soon as possible">As soon as possible</option>
+            <option value="Next 1 to 3 months">Next 1 to 3 months</option>
+            <option value="Just exploring">Just exploring</option>
+          </>
+        )}
+      </select>
+    </label>
+
+    <button
+      type="submit"
+      class={`${isBuyer ? "btn-buyer" : "btn-seller"} mt-1 inline-flex w-full cursor-pointer items-center justify-center rounded-[30px] border-[1.5px] px-7 py-4 text-center text-[15px] font-semibold leading-none transition-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-accent`}
+      data-submit
+    >
+      {isBuyer ? "Submit inquiry" : "Request a quote"}
+    </button>
+
+    <p class="text-center text-xs text-text-secondary">
+      Confidential. No listing agreement required.
+    </p>
+  </form>
+
+  <div class="flex flex-col items-start gap-3 p-7" hidden data-done>
+    <div class="flex size-11 items-center justify-center rounded-full bg-good-soft text-good" aria-hidden="true">
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <path d="M5 12.5l4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <h3 class="font-serif text-xl font-normal text-text-primary">
+      Got it. We'll be in touch within one business day.
+    </h3>
+    <p class="text-sm text-text-secondary">
+      If it's urgent, call <a class="font-semibold text-text-accent hover:underline" href={site.phoneHref}>{site.phone}</a>.
+    </p>
+    <button
+      type="button"
+      class="btn-secondary mt-1 inline-flex cursor-pointer items-center justify-center rounded-[30px] border-[1.5px] px-5 py-2.5 text-xs font-semibold leading-none transition-fast"
+      data-reset-form
+    >
+      Send another inquiry
+    </button>
+  </div>
+</div>

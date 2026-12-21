@@ -1,0 +1,109 @@
+---
+import flutedEscrowProcess from "../assets/fluted-escrow-process.jpg";
+import EscrowProcessBand from "../components/EscrowProcessBand.astro";
+import MovingCarousel from "../components/MovingCarousel.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import SplitHeading from "../components/SplitHeading.astro";
+import { transferCredentialsItems } from "../data/content";
+import Layout from "../layouts/Layout.astro";
+
+const sideGuarantees = [
+  {
+    title: "Sellers",
+    cardClass: "card-seller",
+    headingClass: "text-seller-accent border-seller-accent/15",
+    dotClass: "bg-seller-accent",
+    items: [
+      "You see the escrow deposit confirmed before you hand over a single login.",
+      "Funds release to you the same or next business day after ownership is recorded.",
+      "Your name comes off EIN, state and FMCSA records as part of closing.",
+    ],
+  },
+  {
+    title: "Buyers",
+    cardClass: "card-buyer",
+    headingClass: "text-buyer-accent border-buyer-accent/15",
+    dotClass: "bg-buyer-accent",
+    items: [
+      "Your deposit sits in escrow, held, until every credential and record is in your hands.",
+      "If a condition fails, the deal unwinds and your money comes back.",
+      "You get the full safety and financial file before you deposit anything.",
+    ],
+  },
+] as const;
+---
+
+<Layout
+  title="Our Escrow & Transfer Process | Carrier Exchange"
+  description="See how Carrier Exchange closes trucking company acquisitions step by step through licensed third-party escrow and documented credential transfers."
+>
+  <section class="section-pad bg-dual-wash" data-reveal-root data-reveal-on="load">
+    <div class="page-wrap">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div class="flex flex-col items-start gap-5">
+          <SplitHeading
+            as="h1"
+            class="heading-hero"
+            text="Three steps from escrow deposit to clean transfer."
+          />
+          <p data-reveal data-reveal-delay="2" class="body-copy max-w-[600px]">
+            Every deal we handle runs through escrow: the buyer's money is held by a licensed, independent escrow service and released only when the conditions both sides signed are met. Here is the whole thing, start to finish.
+          </p>
+        </div>
+
+        <QuoteForm defaultTab="seller" idPrefix="process-hero" />
+      </div>
+    </div>
+  </section>
+
+  <EscrowProcessBand
+    surface="white"
+    backdrop={flutedEscrowProcess}
+    heading="How each closing unfolds."
+  />
+
+  <section class="section-pad overflow-x-clip bg-dual-wash" data-reveal-root>
+    <div class="page-wrap">
+      <SplitHeading
+        class="heading-section max-w-[780px]"
+        text="Credentials and documents, checked off one by one."
+      />
+    </div>
+
+    <div class="mt-8" data-reveal data-reveal-delay="2">
+      <MovingCarousel
+        id="process-credentials-track"
+        tone="default"
+        items={transferCredentialsItems}
+        ariaLabel="Credentials and documents checklist"
+      />
+    </div>
+  </section>
+
+  <section class="section-pad border-t border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-8">
+      <SplitHeading class="heading-section" text="What each side can count on" />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2" data-stagger-group>
+        {sideGuarantees.map((side, index) => (
+          <article class={`${side.cardClass} flex flex-col gap-5`} style={`--i: ${index}`}>
+            <h3 class={`border-b pb-3 font-serif text-2xl font-normal leading-snug ${side.headingClass}`}>
+              {side.title}
+            </h3>
+
+            <ul class="flex flex-col gap-3.5">
+              {side.items.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class={`mt-2 size-1.5 shrink-0 rounded-full ${side.dotClass}`} aria-hidden="true"></span>
+                  <span class="text-[15px] leading-relaxed text-text-primary">
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

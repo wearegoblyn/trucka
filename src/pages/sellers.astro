@@ -1,0 +1,150 @@
+---
+import flutedEscrowSellers from "../assets/fluted-escrow-sellers.jpg";
+import EscrowProcessBand from "../components/EscrowProcessBand.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import ScrollStatementBand from "../components/ScrollStatementBand.astro";
+import SphericalCarousel from "../components/SphericalCarousel.astro";
+import SplitHeading from "../components/SplitHeading.astro";
+import { sellerCleanExitItems } from "../data/content";
+import Layout from "../layouts/Layout.astro";
+
+const sellOptions = [
+  {
+    title: "Option A — Sell to us now",
+    bullets: [
+      "Cash offer after file review",
+      "Close in days, not months",
+      "One buyer, one price, no haggling chain",
+    ],
+    footnote:
+      "Carrier Exchange buys the company directly. You know who the buyer is before you choose.",
+  },
+  {
+    title: "Option B — List with us",
+    bullets: [
+      "Shown to vetted, funded buyers",
+      "Possibly a higher price",
+      "Takes longer; you compare offers",
+    ],
+    footnote:
+      "If you list, any offer from Carrier Exchange sits beside outside offers, never in place of them.",
+  },
+] as const;
+
+const confidentialityGuarantees = [
+  "No public listing until you approve it",
+  "Buyers sign an NDA before they see your name",
+  "Details shared in stages, as buyers qualify",
+  "Your call on drivers and equipment",
+] as const;
+---
+
+<Layout
+  title="Sell Your Trucking Company | Carrier Exchange"
+  description="Sell your trucking corporation or LLC safely with third-party escrow before you sign, strict confidentiality, and a clean exit from IRS, state, and FMCSA records."
+>
+  <section class="section-pad bg-velocity-wash" data-reveal-root data-reveal-on="load">
+    <div class="page-wrap">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div class="flex flex-col items-start gap-5">
+          <SplitHeading
+            as="h1"
+            class="heading-hero"
+            text="Sell your trucking company without handing anyone the keys first."
+          />
+          <p data-reveal data-reveal-delay="2" class="body-copy max-w-[560px]">
+            Money in escrow before you sign. A clean exit from every record. Nobody finds out unless you say so.
+          </p>
+        </div>
+
+        <QuoteForm defaultTab="seller" idPrefix="sellers-hero" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-y border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-8">
+      <SplitHeading class="heading-section" text="Two ways to sell. You pick." />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7" data-stagger-group>
+        {sellOptions.map((option, index) => (
+          <article class="card-seller flex flex-col justify-between gap-6" style={`--i: ${index}`}>
+            <div class="flex flex-col gap-5">
+              <h3 class="font-serif text-[24px] font-normal leading-snug text-seller-accent sm:text-[26px]">
+                {option.title}
+              </h3>
+              <ul class="flex flex-col gap-3">
+                {option.bullets.map((bullet) => (
+                  <li class="flex items-start gap-3 text-[15px] leading-relaxed text-text-primary">
+                    <span class="mt-2 size-1.5 shrink-0 rounded-full bg-seller-accent" aria-hidden="true"></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p class="mt-auto border-t border-seller-accent/15 pt-4 text-sm leading-relaxed text-text-secondary">
+              {option.footnote}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-velocity-wash" data-reveal-root>
+    <div class="page-wrap">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <div class="flex flex-col items-start gap-4">
+          <SplitHeading class="heading-section" text="Nobody finds out unless you say so." />
+          <p data-reveal data-reveal-delay="2" class="body-copy max-w-[520px]">
+            Your drivers, brokers and competitors don't need to know you're thinking about it.
+          </p>
+        </div>
+
+        <div class="card-surface card-seller-outline" data-reveal data-reveal-delay="2">
+          <ul class="divide-y divide-seller-accent/15">
+            {confidentialityGuarantees.map((item) => (
+              <li class="flex items-start gap-3 py-3.5 text-[15px] leading-relaxed text-text-primary first:pt-0 last:pb-0">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-seller-accent" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ScrollStatementBand
+    tone="seller"
+    eyebrow="Clean Seller Exit"
+    statement="If the buyer gets a violation next year, you don't want your name on the record. We document each removal."
+    ctaHref="/quote?tab=seller"
+    ctaLabel="Get a confidential quote"
+  />
+
+  <section class="section-pad overflow-x-clip border-y border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap">
+      <SplitHeading class="heading-section max-w-[780px]" text="A clean exit. Your name comes off everything." />
+    </div>
+
+    <div class="mt-8" data-reveal data-reveal-delay="2">
+      <SphericalCarousel
+        id="sellers-clean-exit-3d"
+        tone="seller"
+        variant="spherical"
+        motion="glide"
+        items={sellerCleanExitItems}
+        ariaLabel="Seller clean exit items"
+      />
+    </div>
+  </section>
+
+  <EscrowProcessBand
+    surface="wash"
+    tone="seller"
+    backdrop={flutedEscrowSellers}
+    heading="You never give up control without the money secured."
+  />
+</Layout>

@@ -1,32 +1,352 @@
 ---
-import AnnouncementBar from "../components/AnnouncementBar.astro";
-import Contact from "../components/Contact.astro";
-import Escrow from "../components/Escrow.astro";
-import FAQ from "../components/FAQ.astro";
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import Introduction from "../components/Introduction.astro";
-import Process from "../components/Process.astro";
-import Regulatory from "../components/Regulatory.astro";
-import CompanyScope from "../components/CompanyScope.astro";
-import WholeCompany from "../components/WholeCompany.astro";
+import { getImage, Image } from "astro:assets";
+import flutedEscrowHome from "../assets/fluted-escrow-home.jpg";
+import heroDesktop from "../assets/hero-desktop.jpg";
+import heroMobile from "../assets/hero-mobile.jpg";
+import Button from "../components/Button.astro";
+import EscrowProcessBand from "../components/EscrowProcessBand.astro";
+import FAQCard from "../components/FAQCard.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import ScrollStatementBand from "../components/ScrollStatementBand.astro";
+import SphericalCarousel from "../components/SphericalCarousel.astro";
+import SplitHeading from "../components/SplitHeading.astro";
+import {
+  buyerVerificationItems,
+  faqs,
+  fmcsaBulletinUrl,
+  fmcsaQuote,
+  sellerCleanExitItems,
+  site,
+} from "../data/content";
 import Layout from "../layouts/Layout.astro";
+
+const heroDesktopImg = await getImage({
+  src: heroDesktop,
+  format: "webp",
+  quality: 84,
+});
+
+const twoPaths = [
+  {
+    role: "seller",
+    cardClass: "card-seller",
+    headingClass: "text-seller-accent",
+    dotClass: "bg-seller-accent",
+    btnStyle: "seller" as const,
+    title: "For Sellers",
+    subtitle: "Sell directly for cash or list confidentially to vetted buyers.",
+    bullets: [
+      "Buyer funds sit in licensed third-party escrow before you sign.",
+      "Cash offer within one business day, or list confidentially to vetted buyers.",
+      "Clean exit from EIN, state, FMCSA, factoring, and insurance records.",
+    ],
+    ctaHref: "/sellers",
+    ctaLabel: "How selling works",
+  },
+  {
+    role: "buyer",
+    cardClass: "card-buyer",
+    headingClass: "text-buyer-accent",
+    dotClass: "bg-buyer-accent",
+    btnStyle: "buyer" as const,
+    title: "For Buyers",
+    subtitle: "Acquire a verified carrier with funds protected in escrow.",
+    bullets: [
+      "Deposit stays untouched in escrow until every credential transfers.",
+      "Full safety and financial file — Carrier411, CSA scores, loss runs, and liens.",
+      "Have an MC in mind? We review it before you spend a dollar.",
+    ],
+    ctaHref: "/buyers",
+    ctaLabel: "How buying works",
+  },
+] as const;
 ---
 
-<Layout>
-  <div id="top">
-    <AnnouncementBar />
-    <Header />
-    <Hero />
-    <Introduction />
-    <Regulatory />
-    <WholeCompany />
-    <Escrow />
-    <CompanyScope />
-    <Process />
-    <FAQ />
-    <Contact />
-    <Footer />
-  </div>
+<Layout includeFaqSchema={true}>
+  <!-- 1. Hero -->
+  <section class="section-pad relative isolate overflow-hidden bg-[#0a0e14]" data-reveal-root data-reveal-on="load">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <picture class="block h-full w-full">
+        <source media="(min-width: 768px)" srcset={heroDesktopImg.src} type="image/webp" />
+        <Image
+          src={heroMobile}
+          alt=""
+          format="webp"
+          quality={84}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="h-full w-full object-cover object-center"
+        />
+      </picture>
+      <div class="bg-hero-scrim absolute inset-0"></div>
+    </div>
+
+    <div class="page-wrap">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+        <div class="flex flex-col items-start gap-5">
+          <SplitHeading as="h1" class="heading-hero text-white! [text-shadow:0_2px_18px_rgb(10_14_20_/_0.45)]" text="Trucking companies, bought and sold the safe way." />
+          <p data-reveal data-reveal-delay="2" class="body-copy max-w-[540px] text-white/90! [text-shadow:0_1px_12px_rgb(10_14_20_/_0.45)] sm:text-lg">
+            Verified companies. Neutral escrow. Nobody hands over money or control first.
+          </p>
+          <div data-reveal data-reveal-delay="3" class="flex flex-wrap items-center gap-3 pt-1">
+            <Button href="/sellers" label="For sellers" style="seller" />
+            <Button href="/buyers" label="For buyers" style="buyer" />
+          </div>
+        </div>
+
+        <QuoteForm defaultTab="seller" idPrefix="home-hero" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Two Paths -->
+  <section class="section-pad border-y border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8" data-stagger-group>
+        {twoPaths.map((path, index) => (
+          <article class={`${path.cardClass} flex flex-col justify-between gap-7`} style={`--i: ${index}`}>
+            <div class="flex flex-col items-start gap-4">
+              <div class="flex flex-col gap-1.5">
+                <h2 class={`font-serif text-[28px] font-normal leading-tight sm:text-[32px] ${path.headingClass}`}>
+                  {path.title}
+                </h2>
+                <p class="text-[15px] leading-relaxed text-text-secondary">{path.subtitle}</p>
+              </div>
+
+              <ul class="mt-2 flex flex-col gap-3.5">
+                {path.bullets.map((bullet) => (
+                  <li class="flex items-start gap-3 text-[15px] leading-relaxed text-text-primary">
+                    <span class={`mt-2 size-1.5 shrink-0 rounded-full ${path.dotClass}`} aria-hidden="true"></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="pt-1">
+              <Button href={path.ctaHref} label={path.ctaLabel} style={path.btnStyle} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FMCSA Whole-Company Rule -->
+  <section class="section-pad bg-background" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-8">
+      <SplitHeading
+        class="heading-section mx-auto max-w-[780px] text-center"
+        text="Can you sell an MC number? Yes, but it has to be the whole company."
+      />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8" data-stagger-group>
+        <article class="card-surface flex flex-col gap-3" style="--i: 0">
+          <div class="flex items-center gap-2.5">
+            <svg class="size-5 shrink-0 text-good" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.75" />
+              <path d="M6.75 10.25L8.9 12.4L13.5 7.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h3 class="font-serif text-xl font-normal leading-snug text-text-primary">
+              Yes. You sell the company.
+            </h3>
+          </div>
+          <p class="text-[15px] leading-relaxed text-text-secondary">
+            Buy the LLC or corporation and the authority stays with it. Only the owner changes.
+          </p>
+        </article>
+
+        <article class="card-surface flex flex-col gap-3" style="--i: 1">
+          <div class="flex items-center gap-2.5">
+            <svg class="size-5 shrink-0 text-danger" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.75" />
+              <path d="M7.5 7.5L12.5 12.5M12.5 7.5L7.5 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <h3 class="font-serif text-xl font-normal leading-snug text-text-primary">
+              Not the number by itself.
+            </h3>
+          </div>
+          <p class="text-[15px] leading-relaxed text-text-secondary">
+            FMCSA says USDOT and MC numbers cannot be bought, sold, leased, or transferred on their own.
+          </p>
+        </article>
+      </div>
+
+      <p data-reveal data-reveal-delay="2" class="body-copy mx-auto max-w-[680px] text-center">
+        That's all we handle — whole-company sales of LLCs and corporations, reported to FMCSA. Never a standalone number.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. FMCSA Verbatim Quote -->
+  <section class="section-pad border-t border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap">
+      <div class="max-w-[820px] border-l-2 border-text-accent pl-6 sm:pl-8" data-reveal data-reveal-delay="1">
+        <blockquote class="font-serif text-[21px] font-normal leading-[1.45] text-text-primary sm:text-[26px]">
+          {fmcsaQuote}
+        </blockquote>
+        <p class="mt-5 text-sm leading-relaxed text-text-secondary">
+          —{" "}
+          <a
+            href={fmcsaBulletinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-text-accent underline underline-offset-4 transition-fast hover:text-text-primary"
+          >
+            FMCSA, "Do Not Sell, Purchase, or Lease USDOT or MC Number"
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Seller Note (Blue Gradient Scroll Fill) -->
+  <ScrollStatementBand
+    tone="seller"
+    eyebrow="For Sellers"
+    statement="Money in escrow before you sign. A clean exit from every record. Nobody finds out unless you say so."
+    ctaHref="/sellers"
+    ctaLabel="How selling works"
+  />
+
+  <!-- 6. Our Process -->
+  <EscrowProcessBand
+    id="process"
+    surface="canvas"
+    backdrop={flutedEscrowHome}
+    heading="Every closing runs through licensed third-party escrow."
+    lead="Funds are held independently until every corporate filing, portal login, and condition is verified in writing."
+    ctaHref="/process"
+    ctaLabel="Read the full closing process →"
+  />
+
+  <!-- 7. What We Check (3D Spherical-Band Panorama + Deck Switcher) -->
+  <section class="section-pad overflow-x-clip border-y border-border-subtle bg-surface-card" data-reveal-root data-deck-switcher>
+    <div class="page-wrap grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <div class="flex flex-col items-start gap-4">
+        <SplitHeading class="heading-section" text="Did you know to look for these?" />
+        <p data-reveal data-reveal-delay="2" class="body-copy max-w-[520px]">
+          A clean SAFER snapshot hides broker blacklists, open liens, and loss runs. On the selling side, leaving your name on a single filing can follow you for years.
+        </p>
+        <div data-reveal data-reveal-delay="3" class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm">
+          <a href="/buyers" class="font-semibold text-buyer-accent transition-fast hover:opacity-75">
+            Buyer verification checklist →
+          </a>
+          <a href="/sellers" class="font-semibold text-seller-accent transition-fast hover:opacity-75">
+            Seller clean-exit checklist →
+          </a>
+        </div>
+      </div>
+
+      <div data-reveal data-reveal-delay="2" class="flex flex-col items-start gap-4 lg:items-end">
+        <div
+          class="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-border-subtle bg-background p-1.5 shadow-[0_4px_14px_rgb(16_21_28_/_0.04)]"
+          role="tablist"
+          aria-label="Checklist view"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="deck-tab-buyer"
+            aria-controls="deck-panel-buyer"
+            aria-selected="true"
+            data-deck-switch="buyer"
+            data-deck-tone="buyer"
+            class="deck-switch-btn"
+          >
+            Before you buy
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="deck-tab-seller"
+            aria-controls="deck-panel-seller"
+            aria-selected="false"
+            data-deck-switch="seller"
+            data-deck-tone="seller"
+            class="deck-switch-btn"
+          >
+            Before you sell
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 sm:mt-10" data-reveal data-reveal-delay="2">
+      <div id="deck-panel-buyer" role="tabpanel" aria-labelledby="deck-tab-buyer" data-deck-panel="buyer">
+        <SphericalCarousel
+          id="home-buyer-3d"
+          tone="buyer"
+          variant="spherical"
+          motion="glide"
+          items={buyerVerificationItems}
+          ariaLabel="Buyer due diligence checks"
+        />
+      </div>
+
+      <div id="deck-panel-seller" role="tabpanel" aria-labelledby="deck-tab-seller" data-deck-panel="seller" hidden>
+        <SphericalCarousel
+          id="home-seller-3d"
+          tone="seller"
+          variant="spherical"
+          motion="glide"
+          items={sellerCleanExitItems}
+          ariaLabel="Seller clean exit checklist"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Buyer Note (Green Gradient Scroll Fill) -->
+  <ScrollStatementBand
+    tone="buyer"
+    eyebrow="For Buyers"
+    statement="Every safety score, loss run, and lien checked up front. Your deposit stays untouched until every credential transfers."
+    ctaHref="/buyers"
+    ctaLabel="How buying works"
+  />
+
+  <!-- 9. Questions We Hear Most (Full-Width Pills + Gradient) -->
+  <section class="section-pad bg-faq-gradient border-b border-border-subtle" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-8">
+      <div class="flex flex-col gap-2.5">
+        <SplitHeading class="heading-section" text="Questions we hear most" />
+        <p data-reveal data-reveal-delay="2" class="body-copy max-w-[680px]">
+          Straight answers on escrow, entity eligibility, confidentiality, and how closings work.
+        </p>
+      </div>
+
+      <div class="flex w-full flex-col gap-3.5" data-stagger-group>
+        {faqs.map((faq, index) => (
+          <FAQCard index={index} question={faq.question} answer={faq.answer} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Bottom Quote Band -->
+  <section class="section-pad bg-background" data-reveal-root>
+    <div class="page-wrap">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <div class="flex flex-col items-start gap-4">
+          <SplitHeading class="heading-section" text="Want a number on your company?" />
+          <p data-reveal data-reveal-delay="2" class="body-copy max-w-[460px]">
+            Takes a minute. If it isn't a deal we'd do, we'll tell you why on the first call.
+          </p>
+          <p data-reveal data-reveal-delay="3" class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[15px] text-text-secondary">
+            <a href={site.phoneHref} class="font-semibold text-text-primary transition-fast hover:text-text-accent">
+              {site.phone}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href={site.emailHref} class="font-semibold text-text-primary transition-fast hover:text-text-accent">
+              {site.email}
+            </a>
+          </p>
+        </div>
+
+        <QuoteForm defaultTab="seller" idPrefix="home-bottom" />
+      </div>
+    </div>
+  </section>
 </Layout>

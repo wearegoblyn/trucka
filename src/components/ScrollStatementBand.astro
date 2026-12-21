@@ -1,0 +1,52 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  id?: string;
+  tone: "buyer" | "seller";
+  eyebrow: string;
+  statement: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+}
+
+const { id, tone, eyebrow, statement, ctaHref, ctaLabel } = Astro.props;
+
+const surfaceClass = tone === "buyer" ? "bg-statement-buyer" : "bg-statement-seller";
+
+const words = statement.trim().split(/\s+/);
+---
+
+<section
+  id={id}
+  class={`relative isolate overflow-hidden border-y border-[#10151c]/10 py-24 sm:py-32 lg:py-40 ${surfaceClass}`}
+>
+  <div class="page-wrap flex flex-col items-center text-center">
+    <p class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#10151c]/80 sm:text-xs">
+      <span aria-hidden="true" class="text-sm font-normal leading-none">+</span>
+      <span>{eyebrow}</span>
+    </p>
+
+    <h2 class="mt-6 max-w-[900px] font-serif text-[28px] font-normal leading-[1.24] tracking-[-0.015em] text-[#10151c] text-balance sm:mt-8 sm:text-[38px] lg:text-[48px] lg:leading-[1.2]">
+      <span class="sr-only">{statement}</span>
+      <span aria-hidden="true" class="block" data-scroll-fill>
+        {words.map((word, index) => (
+          <>
+            {index > 0 && " "}
+            <span class="scroll-fill-word" data-fill-word>{word}</span>
+          </>
+        ))}
+      </span>
+    </h2>
+
+    {ctaHref && ctaLabel && (
+      <div class="mt-9 sm:mt-11">
+        <Button href={ctaHref} label={ctaLabel} style="dark" />
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  import "../scripts/scrollFill";
+</script>

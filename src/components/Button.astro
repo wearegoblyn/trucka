@@ -1,27 +1,64 @@
 ---
-interface Props {
-  style?: "primary" | "secondary";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"a">, "style" | "href"> {
+  style?: "primary" | "secondary" | "seller" | "buyer" | "dark";
+  size?: "md" | "sm";
   label: string;
   href?: string;
+  type?: "button" | "submit";
   full?: boolean;
   disabled?: boolean;
+  class?: string;
 }
 
-const { style = "primary", label, href, full = false, disabled = false } = Astro.props;
+const {
+  style = "primary",
+  size = "md",
+  label,
+  href,
+  type = "button",
+  full = false,
+  disabled = false,
+  class: className = "",
+  ...rest
+} = Astro.props;
 
 const styles = {
-  primary: "btn-primary text-text-on-light",
-  secondary: "btn-secondary text-text-primary",
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  seller: "btn-seller",
+  buyer: "btn-buyer",
+  dark: "btn-dark",
 };
 
-const width = full ? "w-full lg:w-auto" : "w-auto shrink-0";
-const classes = `inline-flex items-center justify-center whitespace-nowrap rounded-[30px] border-[1.5px] px-7 py-5 text-center text-base font-semibold leading-none transition-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary lg:py-[1.125rem] display:px-8 display:py-6 ${styles[style]} ${width}`;
+const sizes = {
+  md: "px-7 py-4 text-[15px] lg:py-[1.0625rem]",
+  sm: "px-5 py-2.5 text-sm",
+};
+
+const focusOutlines = {
+  primary: "focus-visible:outline-border-accent",
+  secondary: "focus-visible:outline-border-accent",
+  seller: "focus-visible:outline-seller-accent",
+  buyer: "focus-visible:outline-buyer-accent",
+  dark: "focus-visible:outline-[#10151c]",
+};
+
+const width = full ? "w-full sm:w-auto" : "w-auto shrink-0";
+const classes = `inline-flex items-center justify-center whitespace-nowrap rounded-[30px] border-[1.5px] text-center font-semibold leading-none transition-fast focus-visible:outline-2 focus-visible:outline-offset-2 ${focusOutlines[style]} cursor-pointer ${styles[style]} ${sizes[size]} ${width} ${className}`;
 ---
 
 {href && !disabled ? (
-  <a class={classes} href={href}>{label}</a>
+  <a class={classes} href={href} {...rest}>{label}</a>
 ) : (
-  <button class={`${classes} disabled:cursor-not-allowed`} type="button" disabled={disabled} aria-disabled={disabled ? "true" : undefined}>
+  <button
+    class={`${classes} disabled:cursor-not-allowed disabled:opacity-60`}
+    type={type}
+    disabled={disabled}
+    aria-disabled={disabled ? "true" : undefined}
+    {...rest}
+  >
     {label}
   </button>
 )}

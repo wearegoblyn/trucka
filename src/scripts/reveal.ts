@@ -29,7 +29,7 @@ function initReveal() {
         observer.unobserve(entry.target);
       }
     },
-    { threshold: 0.2, rootMargin: "0px 0px -10% 0px" },
+    { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
   );
 
   roots.forEach((el) => {

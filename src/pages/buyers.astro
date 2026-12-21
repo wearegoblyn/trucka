@@ -1,0 +1,142 @@
+---
+import flutedEscrowBuyers from "../assets/fluted-escrow-buyers.jpg";
+import EscrowProcessBand from "../components/EscrowProcessBand.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import ScrollStatementBand from "../components/ScrollStatementBand.astro";
+import SphericalCarousel from "../components/SphericalCarousel.astro";
+import SplitHeading from "../components/SplitHeading.astro";
+import { buyerVerificationItems } from "../data/content";
+import Layout from "../layouts/Layout.astro";
+
+const includedItems = [
+  "LLC or corporation, with EIN",
+  "Active MC and USDOT, with their history",
+  "Ownership change filed with FMCSA",
+  "Every account handed over in writing",
+] as const;
+
+const usuallyTrueItems = [
+  "Skips the waiting period many brokers impose on new authorities",
+  "Existing broker setups and history carry over",
+  "Operating from day one",
+] as const;
+
+const dontCountOnItems = [
+  "Automatically lower insurance; insurers re-underwrite when owners change",
+  "Load-platform accounts transferring; some prohibit it",
+  "A clean record staying clean; it's yours to keep now",
+] as const;
+---
+
+<Layout
+  title="Buy a Verified Trucking Company | Carrier Exchange"
+  description="Buy an established trucking corporation or LLC with full Carrier411, FMCSA, loss run, and UCC lien verification, protected by licensed third-party escrow."
+>
+  <section class="section-pad bg-buyer-wash" data-reveal-root data-reveal-on="load">
+    <div class="page-wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+      <div class="flex flex-col items-start gap-5">
+        <SplitHeading
+          as="h1"
+          class="heading-hero"
+          text="Buy a trucking company you've actually seen inside."
+        />
+        <p class="body-copy max-w-[560px]" data-reveal data-reveal-delay="2">
+          Have an MC in mind? We'll review it. Looking for one? Tell us what you need and get access
+          to our vetted marketplace.
+        </p>
+      </div>
+
+      <QuoteForm defaultTab="buyer" idPrefix="buyers-hero" />
+    </div>
+  </section>
+
+  <section class="section-pad border-y border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-8">
+      <div class="flex flex-col items-start gap-4">
+        <SplitHeading class="heading-section" text="What you're buying" />
+        <p class="body-copy max-w-[680px]" data-reveal data-reveal-delay="2">
+          The whole legal entity. The authority stays with it because only the owner changes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger-group>
+        {includedItems.map((item, index) => (
+          <div class="card-buyer-compact flex flex-col items-start gap-3" style={`--i: ${index}`}>
+            <span class="font-serif text-2xl leading-none text-buyer-accent">0{index + 1}</span>
+            <p class="text-[16px] font-medium leading-snug text-text-primary">{item}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ScrollStatementBand
+    tone="buyer"
+    eyebrow="Buyer Due Diligence"
+    statement="A clean SAFER snapshot is where most buyers stop. It's where we start."
+    ctaHref="/quote?tab=buyer"
+    ctaLabel="Submit an MC for review"
+  />
+
+  <section class="section-pad overflow-x-clip bg-buyer-wash" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-4">
+      <SplitHeading class="heading-section max-w-[780px]" text="Did you know to check for these?" />
+      <p class="body-copy max-w-[720px]" data-reveal data-reveal-delay="2">
+        You get the full safety and financial file on every company, from Carrier411 ratings to any liens against it.
+      </p>
+    </div>
+
+    <div class="mt-8" data-reveal data-reveal-delay="2">
+      <SphericalCarousel
+        id="buyers-verification-3d"
+        tone="buyer"
+        variant="spherical"
+        motion="glide"
+        items={buyerVerificationItems}
+        ariaLabel="Buyer verification checks"
+      />
+    </div>
+  </section>
+
+  <EscrowProcessBand
+    surface="white"
+    tone="buyer"
+    backdrop={flutedEscrowBuyers}
+    heading="You never pay and walk away empty."
+  />
+
+  <section class="section-pad bg-buyer-wash" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-8">
+      <SplitHeading
+        class="heading-section max-w-[780px]"
+        text="What an established company does and doesn't do for you"
+      />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2" data-stagger-group>
+        <article class="card-surface flex flex-col gap-5 border-good/25!" style="--i: 0">
+          <h3 class="font-serif text-[22px] font-normal text-good">Usually true</h3>
+          <ul class="flex flex-col gap-3.5">
+            {usuallyTrueItems.map((item) => (
+              <li class="flex items-start gap-3 text-[15px] leading-relaxed text-text-primary">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-good" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="card-surface flex flex-col gap-5 border-danger/20!" style="--i: 1">
+          <h3 class="font-serif text-[22px] font-normal text-danger">Don't count on</h3>
+          <ul class="flex flex-col gap-3.5">
+            {dontCountOnItems.map((item) => (
+              <li class="flex items-start gap-3 text-[15px] leading-relaxed text-text-primary">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-danger" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>

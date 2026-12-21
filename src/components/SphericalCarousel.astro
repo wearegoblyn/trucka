@@ -1,0 +1,192 @@
+---
+export interface CarouselItem {
+  title: string;
+  description: string;
+  badge?: string;
+}
+
+interface Props {
+  id: string;
+  items: ReadonlyArray<CarouselItem>;
+  tone?: "default" | "buyer" | "seller";
+  variant?: "spherical" | "coverflow" | "concave";
+  motion?: "glide" | "step";
+  speed?: number;
+  perspective?: number;
+  radiusX?: number;
+  radiusZ?: number;
+  arcDrop?: number;
+  stepDeg?: number;
+  blurDepth?: number;
+  ariaLabel: string;
+  class?: string;
+}
+
+const {
+  id,
+  items,
+  tone = "default",
+  variant = "spherical",
+  motion = "glide",
+  speed = 0.14,
+  perspective = 1650,
+  radiusX = 880,
+  radiusZ = 1150,
+  arcDrop = 0,
+  stepDeg = 24,
+  blurDepth = 0.3,
+  ariaLabel,
+  class: className = "",
+} = Astro.props;
+
+const needsClone = items.length < 8;
+const visualItems = needsClone
+  ? [
+      ...items.map((item, idx) => ({ item, uniqueIndex: idx, isClone: false })),
+      ...items.map((item, idx) => ({ item, uniqueIndex: idx, isClone: true })),
+    ]
+  : items.map((item, idx) => ({ item, uniqueIndex: idx, isClone: false }));
+
+const surfaceToneClass =
+  tone === "buyer" ? "tone-buyer" : tone === "seller" ? "tone-seller" : "tone-default";
+
+const headingToneClass =
+  tone === "buyer"
+    ? "text-buyer-accent"
+    : tone === "seller"
+      ? "text-seller-accent"
+      : "text-text-primary";
+
+const formatNum = (n: number) => String(n + 1).padStart(2, "0");
+---
+
+<div
+  id={id}
+  class={`spherical-carousel ${className}`}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={ariaLabel}
+  tabindex="0"
+  data-spherical-carousel
+  data-tone={tone}
+  data-variant={variant}
+  data-motion={motion}
+  data-speed={speed}
+  data-perspective={perspective}
+  data-radius-x={radiusX}
+  data-radius-z={radiusZ}
+  data-arc-drop={arcDrop}
+  data-step-deg={stepDeg}
+  data-blur-depth={blurDepth}
+  data-unique-count={items.length}
+>
+  <div class="spherical-stage" data-carousel-stage>
+    <div class="spherical-floor-glow" aria-hidden="true"></div>
+    <div class="spherical-camera" data-carousel-camera>
+      {visualItems.map(({ item, uniqueIndex, isClone }) => (
+        <article
+          class="spherical-card"
+          data-carousel-card
+          data-unique-index={uniqueIndex}
+          data-active={uniqueIndex === 0 && !isClone ? "true" : "false"}
+          data-carousel-clone={isClone ? "true" : undefined}
+          aria-hidden={isClone ? "true" : undefined}
+          tabindex={isClone ? -1 : undefined}
+        >
+          <div class={`spherical-card-surface ${surfaceToneClass}`} data-card-surface>
+            <div class="flex h-6 items-center justify-between gap-3">
+              <span class="spherical-card-accent font-serif text-2xl font-normal leading-none">
+                {formatNum(uniqueIndex)}
+              </span>
+              {item.badge ? (
+                <span class="spherical-card-accent rounded-full border border-current/20 bg-white/70 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide">
+                  {item.badge}
+                </span>
+              ) : (
+                <span class="spherical-card-dot size-2 shrink-0 rounded-full opacity-75" aria-hidden="true"></span>
+              )}
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <h3
+                class={`font-serif text-[19px] font-normal leading-snug sm:text-[20px] ${headingToneClass}`}
+                data-card-heading
+              >
+                {item.title}
+              </h3>
+              <p class="text-[15px] leading-relaxed text-text-secondary">
+                {item.description}
+              </p>
+            </div>
+
+            <div class="spherical-depth-veil" aria-hidden="true"></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div class="page-wrap mt-2">
+    <div class="carousel-controls">
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          class="carousel-btn"
+          data-carousel-prev
+          aria-label="Previous card"
+        >
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 5 7.5 10l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="carousel-btn"
+          data-carousel-toggle
+          aria-pressed="false"
+          aria-label="Pause carousel"
+        >
+          <svg data-icon-pause class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4.5" width="2.8" height="11" rx="0.9" />
+            <rect x="11.2" y="4.5" width="2.8" height="11" rx="0.9" />
+          </svg>
+          <svg data-icon-play class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" hidden>
+            <path d="M6.5 4.8a.75.75 0 0 1 1.13-.65l8.2 4.85a.75.75 0 0 1 0 1.3l-8.2 4.85a.75.75 0 0 1-1.13-.65V4.8Z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="carousel-btn"
+          data-carousel-next
+          aria-label="Next card"
+        >
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="m7.5 5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <span class="carousel-counter ml-1.5" data-carousel-counter aria-live="polite">
+          01 / {String(items.length).padStart(2, "0")}
+        </span>
+      </div>
+
+      <div class="carousel-dots" role="group" aria-label="Choose card">
+        {items.map((item, idx) => (
+          <button
+            type="button"
+            class={`carousel-dot ${idx === 0 ? "is-active" : ""}`}
+            data-carousel-dot
+            aria-label={`Show card ${idx + 1}: ${item.title}`}
+            aria-current={idx === 0 ? "true" : undefined}
+          ></button>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/carousel3d";
+</script>

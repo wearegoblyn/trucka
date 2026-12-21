@@ -1,0 +1,389 @@
+---
+import MovingCarousel from "../components/MovingCarousel.astro";
+import SphericalCarousel from "../components/SphericalCarousel.astro";
+import SplitHeading from "../components/SplitHeading.astro";
+import {
+  buyerVerificationItems,
+  sellerCleanExitItems,
+  transferCredentialsItems,
+} from "../data/content";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Carousel Lab — 3D & Motion Test Bench | Carrier Exchange"
+  description="Internal test bench to preview and tune 3D spherical-band panorama carousels and continuous moving card tracks."
+  noindex={true}
+>
+  <!-- Lab Header -->
+  <section class="section-pad border-b border-border-subtle bg-dual-wash" data-reveal-root data-reveal-on="load">
+    <div class="page-wrap flex flex-col gap-6">
+      <div class="flex flex-col items-start gap-3">
+        <span class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-card px-3.5 py-1 text-xs font-semibold tracking-wide text-text-accent">
+          <span class="size-1.5 rounded-full bg-text-accent" aria-hidden="true"></span>
+          Interactive Test Bench · Excluded from sitemap &amp; search
+        </span>
+        <SplitHeading
+          as="h1"
+          class="heading-hero max-w-[820px]"
+          text="Carousel Lab — 3D &amp; Motion Test Bench"
+        />
+        <p data-reveal data-reveal-delay="2" class="body-copy max-w-[680px]">
+          Test how our card decks feel across convex spherical-band, coverflow, concave panorama, step-snap, and 2D continuous glide modes. Tune depth perception live below before locking in the final look.
+        </p>
+      </div>
+
+      <div data-reveal data-reveal-delay="2" class="flex flex-wrap items-center gap-2.5 text-sm">
+        <span class="font-medium text-text-secondary">Live on site:</span>
+        <a href="/" class="lab-pill">Home (3D switcher) →</a>
+        <a href="/buyers" class="lab-pill">Buyers (3D 9-card) →</a>
+        <a href="/sellers" class="lab-pill">Sellers (3D 6-card) →</a>
+        <a href="/process" class="lab-pill">Process (2D track) →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test 1: 3D Spherical-Band Panorama + Live Interactive Tuner -->
+  <section class="section-pad overflow-x-clip border-b border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-2.5">
+      <span class="text-xs font-semibold uppercase tracking-[0.14em] text-buyer-accent">
+        Test 01 · Live Tuner
+      </span>
+      <SplitHeading class="heading-section" text="3D Spherical-Band Panorama" />
+      <p data-reveal data-reveal-delay="2" class="body-copy max-w-[660px]">
+        Center card sits closest to the camera while left and right cards curve smoothly back along a 3D band. Switch geometry presets or adjust the sliders below to dial in the depth.
+      </p>
+    </div>
+
+    <div class="mt-8" data-reveal data-reveal-delay="2">
+      <SphericalCarousel
+        id="lab-spherical-tuner"
+        tone="buyer"
+        variant="spherical"
+        motion="glide"
+        items={buyerVerificationItems}
+        ariaLabel="Interactive 3D spherical band test carousel"
+      />
+    </div>
+
+    <div class="page-wrap mt-10">
+      <div class="card-surface flex flex-col gap-7 bg-background" data-lab-tuner>
+        <div class="flex flex-col justify-between gap-4 border-b border-border-subtle pb-5 sm:flex-row sm:items-center">
+          <div>
+            <h3 class="font-serif text-xl font-normal text-text-primary">Depth &amp; Motion Controls</h3>
+            <p class="mt-0.5 text-sm text-text-secondary">
+              Changes apply immediately to Test 01 above.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="lab-pill self-start sm:self-auto"
+            data-lab-reset
+          >
+            Reset defaults
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div class="flex flex-col gap-2.5">
+            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary">Geometry Preset</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="lab-pill" data-lab-variant="spherical" aria-pressed="true">
+                Spherical Band (Convex)
+              </button>
+              <button type="button" class="lab-pill" data-lab-variant="coverflow" aria-pressed="false">
+                Coverflow Depth Fan
+              </button>
+              <button type="button" class="lab-pill" data-lab-variant="concave" aria-pressed="false">
+                Concave Panorama
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary">Motion Mode</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="lab-pill" data-lab-motion="glide" aria-pressed="true">
+                Continuous Glide
+              </button>
+              <button type="button" class="lab-pill" data-lab-motion="step" aria-pressed="false">
+                Step &amp; Pause
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary">Card Tone</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="lab-pill" data-lab-tone="buyer" data-tone-option="buyer" aria-pressed="true">
+                Buyer Green
+              </button>
+              <button type="button" class="lab-pill" data-lab-tone="seller" data-tone-option="seller" aria-pressed="false">
+                Seller Blue
+              </button>
+              <button type="button" class="lab-pill" data-lab-tone="default" data-tone-option="default" aria-pressed="false">
+                Neutral
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-5 border-t border-border-subtle pt-6 sm:grid-cols-2 lg:grid-cols-3">
+          <label class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-text-primary">Perspective</span>
+              <span class="font-mono text-xs text-text-secondary" data-readout="perspective">1650px</span>
+            </div>
+            <input class="lab-range" type="range" min="800" max="2400" step="20" value="1650" data-lab-slider="perspective" />
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-text-primary">Depth Z</span>
+              <span class="font-mono text-xs text-text-secondary" data-readout="radiusZ">1150px</span>
+            </div>
+            <input class="lab-range" type="range" min="300" max="1800" step="20" value="1150" data-lab-slider="radiusZ" />
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-text-primary">Spherical Curve Y</span>
+              <span class="font-mono text-xs text-text-secondary" data-readout="arcDrop">0px</span>
+            </div>
+            <input class="lab-range" type="range" min="0" max="120" step="2" value="0" data-lab-slider="arcDrop" />
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-text-primary">Card Spread</span>
+              <span class="font-mono text-xs text-text-secondary" data-readout="stepDeg">24°</span>
+            </div>
+            <input class="lab-range" type="range" min="18" max="36" step="1" value="24" data-lab-slider="stepDeg" />
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-text-primary">Depth-of-Field Blur</span>
+              <span class="font-mono text-xs text-text-secondary" data-readout="blurDepth">0.3px</span>
+            </div>
+            <input class="lab-range" type="range" min="0" max="3.0" step="0.1" value="0.3" data-lab-slider="blurDepth" />
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-text-primary">Glide Speed</span>
+              <span class="font-mono text-xs text-text-secondary" data-readout="speed">0.14</span>
+            </div>
+            <input class="lab-range" type="range" min="0.04" max="0.45" step="0.01" value="0.14" data-lab-slider="speed" />
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-2 rounded-2xl border border-border-subtle bg-surface-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <span class="text-xs font-semibold uppercase tracking-[0.1em] text-text-secondary">Current Config</span>
+          <code class="overflow-x-auto text-xs text-text-primary" data-lab-summary>
+            variant="spherical" motion="glide" tone="buyer" perspective={1650} radiusZ={1150} arcDrop={0} stepDeg={24} blurDepth={0.3} speed={0.14}
+          </code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test 2: 3D Step-Snap Panorama (6-Card Seller Deck) -->
+  <section class="section-pad overflow-x-clip border-b border-border-subtle bg-velocity-wash" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-2.5">
+      <span class="text-xs font-semibold uppercase tracking-[0.14em] text-seller-accent">
+        Test 02 · Step &amp; Pause
+      </span>
+      <SplitHeading class="heading-section" text="3D Step-Snap Panorama (6-Card Seller Deck)" />
+      <p data-reveal data-reveal-delay="2" class="body-copy max-w-[660px]">
+        Same convex spherical band, configured to pause calmly on each card before snapping smoothly to the next. Compare this feel with Test 01's continuous glide.
+      </p>
+    </div>
+
+    <div class="mt-8" data-reveal data-reveal-delay="2">
+      <SphericalCarousel
+        id="lab-seller-step"
+        tone="seller"
+        variant="spherical"
+        motion="step"
+        items={sellerCleanExitItems}
+        ariaLabel="Seller step-snap 3D carousel"
+      />
+    </div>
+  </section>
+
+  <!-- Test 3: Continuous Moving Track (2D Auto-Gliding Carousel) -->
+  <section class="section-pad overflow-x-clip bg-dual-wash" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-2.5">
+      <span class="text-xs font-semibold uppercase tracking-[0.14em] text-text-accent">
+        Test 03 · 2D Track
+      </span>
+      <SplitHeading class="heading-section" text="Continuous Moving Track" />
+      <p data-reveal data-reveal-delay="2" class="body-copy max-w-[660px]">
+        Flat edge-faded horizontal marquee with hover speed easing, pointer drag inertia, and manual step arrows — currently live on the Process page.
+      </p>
+    </div>
+
+    <div class="mt-8" data-reveal data-reveal-delay="2">
+      <MovingCarousel
+        id="lab-moving-track"
+        tone="default"
+        items={transferCredentialsItems}
+        ariaLabel="Continuous moving 2D track carousel"
+      />
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const DEFAULTS = {
+    variant: "spherical",
+    motion: "glide",
+    tone: "buyer",
+    perspective: 1650,
+    radiusZ: 1150,
+    arcDrop: 0,
+    stepDeg: 24,
+    blurDepth: 0.3,
+    speed: 0.14,
+  };
+
+  type LabState = typeof DEFAULTS;
+
+  function formatReadout(key: keyof LabState, value: number): string {
+    if (key === "perspective" || key === "radiusZ" || key === "arcDrop") return `${Math.round(value)}px`;
+    if (key === "stepDeg") return `${Math.round(value)}°`;
+    if (key === "blurDepth") return `${value.toFixed(1)}px`;
+    if (key === "speed") return value.toFixed(2);
+    return String(value);
+  }
+
+  function applyTone(carousel: HTMLElement, tone: string) {
+    carousel.dataset.tone = tone;
+    carousel.querySelectorAll<HTMLElement>("[data-card-surface]").forEach((surface) => {
+      surface.classList.remove("tone-buyer", "tone-seller", "tone-default");
+      surface.classList.add(
+        tone === "buyer" ? "tone-buyer" : tone === "seller" ? "tone-seller" : "tone-default",
+      );
+    });
+    carousel.querySelectorAll<HTMLElement>("[data-card-heading]").forEach((heading) => {
+      heading.classList.remove("text-buyer-accent", "text-seller-accent", "text-text-primary");
+      heading.classList.add(
+        tone === "buyer"
+          ? "text-buyer-accent"
+          : tone === "seller"
+            ? "text-seller-accent"
+            : "text-text-primary",
+      );
+    });
+  }
+
+  function initLabTuner() {
+    const carousel = document.getElementById("lab-spherical-tuner");
+    const tuner = document.querySelector<HTMLElement>("[data-lab-tuner]");
+    if (!carousel || !tuner) return;
+
+    const state: LabState = { ...DEFAULTS };
+    const summaryEl = tuner.querySelector<HTMLElement>("[data-lab-summary]");
+    const resetBtn = tuner.querySelector<HTMLButtonElement>("[data-lab-reset]");
+    const variantBtns = Array.from(tuner.querySelectorAll<HTMLButtonElement>("[data-lab-variant]"));
+    const motionBtns = Array.from(tuner.querySelectorAll<HTMLButtonElement>("[data-lab-motion]"));
+    const toneBtns = Array.from(tuner.querySelectorAll<HTMLButtonElement>("[data-lab-tone]"));
+    const sliders = Array.from(tuner.querySelectorAll<HTMLInputElement>("[data-lab-slider]"));
+
+    const syncUI = () => {
+      variantBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.labVariant === state.variant));
+      });
+      motionBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.labMotion === state.motion));
+      });
+      toneBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.labTone === state.tone));
+      });
+
+      sliders.forEach((slider) => {
+        const key = slider.dataset.labSlider as keyof LabState;
+        const val = Number(state[key]);
+        slider.value = String(val);
+        const readout = tuner.querySelector<HTMLElement>(`[data-readout="${key}"]`);
+        if (readout) readout.textContent = formatReadout(key, val);
+      });
+
+      if (summaryEl) {
+        summaryEl.textContent = `variant="${state.variant}" motion="${state.motion}" tone="${state.tone}" perspective={${state.perspective}} radiusZ={${state.radiusZ}} arcDrop={${state.arcDrop}} stepDeg={${state.stepDeg}} blurDepth={${state.blurDepth.toFixed(1)}} speed={${state.speed.toFixed(2)}}`;
+      }
+    };
+
+    const pushConfig = (partial: Record<string, unknown>) => {
+      carousel.dispatchEvent(new CustomEvent("carousel3d:config", { detail: partial }));
+    };
+
+    variantBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.labVariant as LabState["variant"];
+        if (!next) return;
+        state.variant = next;
+        syncUI();
+        pushConfig({ variant: next });
+      });
+    });
+
+    motionBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.labMotion as LabState["motion"];
+        if (!next) return;
+        state.motion = next;
+        syncUI();
+        pushConfig({ motion: next });
+      });
+    });
+
+    toneBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.labTone;
+        if (!next) return;
+        state.tone = next;
+        applyTone(carousel, next);
+        syncUI();
+      });
+    });
+
+    sliders.forEach((slider) => {
+      slider.addEventListener("input", () => {
+        const key = slider.dataset.labSlider as
+          | "perspective"
+          | "radiusZ"
+          | "arcDrop"
+          | "stepDeg"
+          | "blurDepth"
+          | "speed";
+        const val = Number(slider.value);
+        if (!Number.isFinite(val)) return;
+        state[key] = val;
+        syncUI();
+        pushConfig({ [key]: val });
+      });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      Object.assign(state, DEFAULTS);
+      applyTone(carousel, state.tone);
+      syncUI();
+      pushConfig({
+        variant: state.variant,
+        motion: state.motion,
+        perspective: state.perspective,
+        radiusZ: state.radiusZ,
+        arcDrop: state.arcDrop,
+        stepDeg: state.stepDeg,
+        blurDepth: state.blurDepth,
+        speed: state.speed,
+      });
+    });
+
+    syncUI();
+  }
+
+  initLabTuner();
+</script>

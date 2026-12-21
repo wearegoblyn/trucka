@@ -1,0 +1,328 @@
+---
+import { getImage, Image } from "astro:assets";
+import flutedAboutStats from "../assets/fluted-about-stats.jpg";
+import wholeCompanyDesktop from "../assets/whole-company-desktop.jpg";
+import wholeCompanyMobile from "../assets/whole-company-mobile.jpg";
+import EscrowProcessBand from "../components/EscrowProcessBand.astro";
+import FlutedGlassBand from "../components/FlutedGlassBand.astro";
+import FlutedGlassCard from "../components/FlutedGlassCard.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import SplitHeading from "../components/SplitHeading.astro";
+import { site } from "../data/content";
+import Layout from "../layouts/Layout.astro";
+
+const mobileBackdrop = await getImage({ src: wholeCompanyMobile });
+
+const missionItems = [
+  {
+    lead: "Escrow on every deal.",
+    comma: false,
+    rest: "Funds held by a licensed, independent escrow service, released only when both sides' conditions are met.",
+  },
+  {
+    lead: "Verification before listing.",
+    comma: false,
+    rest: "Safety, insurance, liens, history.",
+  },
+  {
+    lead: "Written transfer",
+    comma: false,
+    rest: "of every record and account.",
+  },
+  {
+    lead: "Clean exit",
+    comma: false,
+    rest: "for the seller from EIN, state and FMCSA records.",
+  },
+  {
+    lead: "Whole-company sales only",
+    comma: true,
+    rest: "reported to FMCSA.",
+  },
+] as const;
+
+const stats = [
+  {
+    value: "10",
+    label: "years in trucking",
+    description: "We have operated carriers, factored freight and handled compliance.",
+  },
+  {
+    value: "50+",
+    label: "trucking companies bought or sold",
+    description: "As buyer and as seller. We know where deals go wrong.",
+  },
+  {
+    value: "1",
+    label: "family",
+    description: "Owned and run by the people who answer the phone.",
+  },
+] as const;
+
+const dealKillers = [
+  "Money sent before control changed hands, or the reverse",
+  "A lien or factoring contract nobody checked",
+  "An FMCSA portal that couldn't be transferred",
+  "A seller still on the records a year later",
+  "A clean SAFER page hiding a broker blacklist",
+] as const;
+
+const escrowPoints = [
+  "The buyer deposits funds into escrow before anything is signed.",
+  "Both sides sign the release conditions up front.",
+  "Funds release only after credentials, documents and ownership have transferred.",
+  "If a condition fails, the buyer's money comes back.",
+] as const;
+
+const weDo = [
+  "Verify every company before it's listed",
+  "Give both sides the same facts",
+  "Run the closing against a written checklist",
+  "Update FMCSA, state and EIN records after closing",
+] as const;
+
+const weDont = [
+  "Represent either side or negotiate price for you",
+  "Tell one side what the other will accept",
+  "Hold your money",
+  "Sell MC or USDOT numbers on their own",
+] as const;
+
+const directAcquisitionPoints = [
+  "Direct offers come from Carrier Exchange itself. You know who the buyer is.",
+  "You're told in writing before you choose a path.",
+  "You can list instead, or take any other offer.",
+  "If you list, Carrier Exchange's offer sits next to outside offers, never in place of them.",
+] as const;
+---
+
+<Layout
+  title="About Us | Carrier Exchange"
+  description="Orlando family business with 10 years in trucking and 50+ carrier acquisitions, providing verified due diligence, written handovers, and licensed third-party escrow."
+>
+  <section class="section-pad relative isolate overflow-hidden bg-[#0a0e14]" data-reveal-root data-reveal-on="load">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <picture class="block h-full w-full">
+        <source media="(max-width: 767px)" srcset={mobileBackdrop.src} />
+        <Image
+          src={wholeCompanyDesktop}
+          alt=""
+          loading="eager"
+          decoding="async"
+          class="h-full w-full object-cover object-center"
+        />
+      </picture>
+      <div class="bg-section-scrim absolute inset-0"></div>
+    </div>
+
+    <div class="page-wrap relative z-10 flex flex-col items-start gap-5">
+      <SplitHeading
+        as="h1"
+        class="heading-hero max-w-[900px] text-white! [text-shadow:0_2px_18px_rgb(10_14_20_/_0.45)]"
+        text="A family business that has bought and sold trucking companies for years."
+      />
+      <p data-reveal data-reveal-delay="2" class="body-copy max-w-[700px] text-white/90! [text-shadow:0_1px_12px_rgb(10_14_20_/_0.45)] sm:text-[19px]">
+        Orlando, Florida. We have operated carriers, a factoring company and compliance work ourselves, so we've sat on both sides of these deals.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad border-y border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12">
+      <div class="flex flex-col items-start gap-4">
+        <SplitHeading class="heading-section" text="Turn an informal market into a real one." />
+        <div data-reveal data-reveal-delay="2" class="flex flex-col gap-4">
+          <p class="body-copy">
+            Today, trucking companies change hands through Facebook posts, text messages and money wired on trust. Too many of those deals end with one side holding nothing.
+          </p>
+          <p class="body-copy">
+            We're building the place where buying or selling a trucking company is streamlined, documented and safe for both sides.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-surface flex flex-col gap-5 bg-background" data-reveal data-reveal-delay="2">
+        <h3 class="font-serif text-[22px] font-normal leading-snug text-text-accent">How we do it</h3>
+        <ul class="divide-y divide-border-subtle">
+          {missionItems.map((item) => (
+            <li class="py-3 text-[15px] leading-relaxed text-text-secondary first:pt-0 last:pb-0">
+              <strong class="font-semibold text-text-primary">{item.lead}</strong>{item.comma ? ", " : " "}{item.rest}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FlutedGlassBand image={flutedAboutStats}>
+    <SplitHeading
+      class="heading-section max-w-[820px] text-white! [text-shadow:0_2px_18px_rgb(10_14_20_/_0.45)]"
+      text="Family run and operated. We've been on both sides of the table."
+    />
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-7" data-stagger-group>
+      {stats.map((stat, index) => (
+        <FlutedGlassCard index={index}>
+          <p class="font-serif text-5xl font-normal leading-none text-[#a7d2ff]">{stat.value}</p>
+          <h3 class="font-serif text-xl font-normal leading-snug text-white">{stat.label}</h3>
+          <p class="text-[15px] leading-relaxed text-[#eef3f9]/88">{stat.description}</p>
+        </FlutedGlassCard>
+      ))}
+    </div>
+  </FlutedGlassBand>
+
+  <section class="section-pad bg-dual-wash" data-reveal-root>
+    <div class="page-wrap">
+      <div
+        class="card-surface grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+        data-reveal
+        data-reveal-delay="1"
+      >
+        <div class="flex flex-col gap-2.5 lg:col-span-5">
+          <h3 class="font-serif text-2xl font-normal leading-snug text-text-primary sm:text-[28px]">
+            We've been burned before.
+          </h3>
+          <p class="body-copy">The same things killed the deals that died:</p>
+        </div>
+
+        <ul class="divide-y divide-border-subtle lg:col-span-7">
+          {dealKillers.map((item) => (
+            <li class="py-3 text-[15px] leading-relaxed text-text-primary first:pt-0 last:pb-0">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-background" data-reveal-root>
+    <div class="page-wrap grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12">
+      <div class="flex flex-col items-start gap-4">
+        <SplitHeading class="heading-section" text="Money and control never move on trust." />
+        <p data-reveal data-reveal-delay="2" class="body-copy">
+          Every deal closes through a licensed, independent escrow service. The buyer's funds are held there, not by us and not by the other party, and released only when the conditions both sides signed are met.
+        </p>
+      </div>
+
+      <div class="card-surface" data-reveal data-reveal-delay="2">
+        <ul class="divide-y divide-border-subtle">
+          {escrowPoints.map((item) => (
+            <li class="py-3 text-[15px] leading-relaxed text-text-primary first:pt-0 last:pb-0">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-y border-border-subtle bg-surface-card" data-reveal-root>
+    <div class="page-wrap flex flex-col gap-8">
+      <SplitHeading class="heading-section" text="Our role, in plain terms" />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8" data-stagger-group>
+        <article class="card-surface flex flex-col gap-5 bg-background" style="--i: 0">
+          <h3 class="font-serif text-[22px] font-normal leading-snug text-good">We do</h3>
+          <ul class="flex flex-col gap-3.5">
+            {weDo.map((item) => (
+              <li class="flex items-start gap-3 text-[15px] leading-relaxed text-text-primary">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-good" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="card-surface flex flex-col gap-5 bg-background" style="--i: 1">
+          <h3 class="font-serif text-[22px] font-normal leading-snug text-danger">We don't</h3>
+          <ul class="flex flex-col gap-3.5">
+            {weDont.map((item) => (
+              <li class="flex items-start gap-3 text-[15px] leading-relaxed text-text-primary">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-danger" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <p data-reveal data-reveal-delay="2" class="text-[15px] leading-relaxed text-text-secondary">
+        Both parties sign a one-page acknowledgment of this before any deal starts. Each is free to use their own attorney.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-background" data-reveal-root>
+    <div class="page-wrap">
+      <div class="card-seller flex flex-col gap-6">
+        <SplitHeading
+          class="heading-section text-[26px] lg:text-[32px]"
+          text="We sometimes buy companies ourselves. Here's how that works."
+        />
+
+        <ul data-reveal data-reveal-delay="2" class="flex max-w-[780px] flex-col gap-3.5">
+          {directAcquisitionPoints.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-seller-accent" aria-hidden="true"></span>
+              <span class="text-[17px] leading-relaxed text-text-primary">{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p
+          data-reveal
+          data-reveal-delay="3"
+          class="border-t border-seller-accent/15 pt-5 text-[15px] leading-relaxed text-text-secondary"
+        >
+          We put our own money behind the companies we list. We'd rather say so than have you find out.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <EscrowProcessBand
+    surface="dual"
+    heading="Three steps. Money and control never move on trust."
+  />
+
+  <section class="section-pad bg-background" data-reveal-root>
+    <div class="page-wrap grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12">
+      <div class="flex flex-col items-start gap-5">
+        <SplitHeading
+          class="heading-section"
+          text="Questions about any of this? Call, or send the form."
+        />
+        <p data-reveal data-reveal-delay="2" class="body-copy max-w-[500px]">
+          Costs, timelines and how a deal would work for you are covered on the first call.
+        </p>
+
+        <div data-reveal data-reveal-delay="3" class="flex w-full max-w-[420px] flex-col gap-3 pt-1">
+          <a
+            href={site.phoneHref}
+            class="card-compact flex items-center justify-between gap-4 transition-fast hover:border-border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-accent"
+          >
+            <div class="flex flex-col">
+              <span class="text-xs font-medium text-text-secondary">Call us</span>
+              <span class="text-base font-semibold text-text-primary">{site.phone}</span>
+            </div>
+            <span class="text-sm font-semibold text-text-accent" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a
+            href={site.emailHref}
+            class="card-compact flex items-center justify-between gap-4 transition-fast hover:border-border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-accent"
+          >
+            <div class="flex flex-col">
+              <span class="text-xs font-medium text-text-secondary">Email us</span>
+              <span class="text-base font-semibold text-text-primary">{site.email}</span>
+            </div>
+            <span class="text-sm font-semibold text-text-accent" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <QuoteForm defaultTab="seller" idPrefix="about-bottom" />
+    </div>
+  </section>
+</Layout>

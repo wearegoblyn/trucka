@@ -1,0 +1,24 @@
+---
+interface Props {
+  tone?: "default" | "seller" | "buyer";
+  index?: number;
+  class?: string;
+}
+
+const {
+  tone = "default",
+  index,
+  class: className = "",
+} = Astro.props;
+---
+
+<article
+  class={`frosted-card ${className}`}
+  data-tone={tone}
+  style={index !== undefined ? `--i: ${index}` : undefined}
+>
+  <div class="frosted-card-grain" aria-hidden="true"></div>
+  <div class="frosted-card-content">
+    <slot />
+  </div>
+</article>

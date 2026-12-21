@@ -1,0 +1,156 @@
+---
+import type { ImageMetadata } from "astro";
+import { escrowSteps } from "../data/content";
+import FlutedGlassBand from "./FlutedGlassBand.astro";
+import FlutedGlassCard from "./FlutedGlassCard.astro";
+import SplitHeading from "./SplitHeading.astro";
+
+interface Props {
+  id?: string;
+  heading?: string;
+  lead?: string;
+  surface?: "wash" | "buyer-wash" | "dual" | "white" | "canvas";
+  tone?: "default" | "seller" | "buyer";
+  ctaHref?: string;
+  ctaLabel?: string;
+  backdrop?: ImageMetadata;
+  backdropPosition?: string;
+}
+
+const {
+  id,
+  heading,
+  lead,
+  surface = "canvas",
+  tone = "default",
+  ctaHref,
+  ctaLabel,
+  backdrop,
+  backdropPosition = "center",
+} = Astro.props;
+
+const surfaceClass =
+  surface === "wash"
+    ? "bg-velocity-wash"
+    : surface === "buyer-wash"
+      ? "bg-buyer-wash"
+      : surface === "dual"
+        ? "bg-dual-wash"
+        : surface === "white"
+          ? "bg-surface-card border-y border-border-subtle"
+          : "bg-background";
+
+const isPlainSurface = surface === "white" || surface === "canvas";
+const cardClass =
+  tone === "buyer"
+    ? isPlainSurface
+      ? "card-buyer"
+      : "card-surface card-buyer-outline"
+    : tone === "seller"
+      ? isPlainSurface
+        ? "card-seller"
+        : "card-surface card-seller-outline"
+      : "card-surface";
+
+const accentClass =
+  tone === "buyer"
+    ? "text-buyer-accent"
+    : tone === "seller"
+      ? "text-seller-accent"
+      : "text-text-accent";
+
+const flutedAccentClass =
+  tone === "buyer" ? "text-[#9edec1]" : "text-[#a7d2ff]";
+---
+
+{backdrop ? (
+  <FlutedGlassBand
+    id={id}
+    image={backdrop}
+    imagePosition={backdropPosition}
+    tone={tone}
+  >
+    {(heading || lead) && (
+      <div class="flex flex-col items-start gap-4">
+        {heading && (
+          <SplitHeading
+            class="heading-section max-w-[780px] text-white! [text-shadow:0_2px_18px_rgb(10_14_20_/_0.45)]"
+            text={heading}
+          />
+        )}
+        {lead && (
+          <p
+            data-reveal
+            data-reveal-delay="2"
+            class="body-copy max-w-[720px] text-white/88! [text-shadow:0_1px_12px_rgb(10_14_20_/_0.45)]"
+          >
+            {lead}
+          </p>
+        )}
+      </div>
+    )}
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-7" data-stagger-group>
+      {escrowSteps.map((step, index) => (
+        <FlutedGlassCard tone={tone} index={index}>
+          <span class={`font-serif text-3xl leading-none ${flutedAccentClass}`}>
+            {step.number}
+          </span>
+          <h3 class="font-serif text-xl font-normal leading-snug text-white">
+            {step.title}
+          </h3>
+          <p class="text-[15px] leading-relaxed text-[#eef3f9]/88">
+            {step.description}
+          </p>
+        </FlutedGlassCard>
+      ))}
+    </div>
+
+    {ctaHref && ctaLabel && (
+      <div data-reveal data-reveal-delay="2">
+        <a
+          href={ctaHref}
+          class={`inline-flex items-center gap-1.5 text-[15px] font-semibold ${flutedAccentClass} transition-fast hover:text-white`}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    )}
+  </FlutedGlassBand>
+) : (
+  <section id={id} class={`section-pad ${surfaceClass}`} data-reveal-root>
+    <div class="page-wrap flex flex-col gap-8">
+      {(heading || lead) && (
+        <div class="flex flex-col items-start gap-4">
+          {heading && <SplitHeading class="heading-section max-w-[780px]" text={heading} />}
+          {lead && (
+            <p data-reveal data-reveal-delay="2" class="body-copy max-w-[720px]">
+              {lead}
+            </p>
+          )}
+        </div>
+      )}
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-7" data-stagger-group>
+        {escrowSteps.map((step, index) => (
+          <article class={`${cardClass} flex flex-col gap-3`} style={`--i: ${index}`}>
+            <span class={`font-serif text-3xl leading-none ${accentClass}`}>{step.number}</span>
+            <h3 class="font-serif text-xl font-normal leading-snug text-text-primary">{step.title}</h3>
+            <p class="text-[15px] leading-relaxed text-text-secondary">{step.description}</p>
+          </article>
+        ))}
+      </div>
+
+      {ctaHref && ctaLabel && (
+        <div data-reveal data-reveal-delay="2">
+          <a
+            href={ctaHref}
+            class={`inline-flex items-center gap-1.5 text-[15px] font-semibold ${accentClass} transition-fast hover:text-text-primary`}
+          >
+            {ctaLabel}
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+)}

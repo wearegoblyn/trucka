@@ -1,0 +1,143 @@
+---
+export interface MovingCarouselItem {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  id: string;
+  items: ReadonlyArray<MovingCarouselItem>;
+  tone?: "default" | "buyer" | "seller";
+  speed?: number;
+  direction?: "left" | "right";
+  ariaLabel: string;
+  class?: string;
+}
+
+const {
+  id,
+  items,
+  tone = "default",
+  speed = 38,
+  direction = "left",
+  ariaLabel,
+  class: className = "",
+} = Astro.props;
+
+const cardToneClass =
+  tone === "buyer"
+    ? "card-buyer-compact"
+    : tone === "seller"
+      ? "card-seller-compact"
+      : "card-compact";
+
+const accentClass =
+  tone === "buyer"
+    ? "text-buyer-accent"
+    : tone === "seller"
+      ? "text-seller-accent"
+      : "text-text-accent";
+
+const headingClass =
+  tone === "buyer"
+    ? "text-buyer-accent"
+    : tone === "seller"
+      ? "text-seller-accent"
+      : "text-text-primary";
+
+const formatNum = (n: number) => String(n + 1).padStart(2, "0");
+---
+
+<div
+  id={id}
+  class={`moving-carousel ${className}`}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={ariaLabel}
+  data-moving-carousel
+  data-tone={tone}
+  data-speed={speed}
+  data-direction={direction}
+>
+  <div class="moving-carousel-viewport" data-track-viewport>
+    <div class="moving-track" data-track-rail>
+      <div class="moving-track-group" data-track-group="primary">
+        {items.map((item, idx) => (
+          <article class={`moving-card ${cardToneClass} flex flex-col justify-between gap-4`}>
+            <span class={`font-serif text-xl font-normal leading-none ${accentClass}`}>
+              {formatNum(idx)}
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class={`font-serif text-lg font-normal leading-snug ${headingClass}`}>
+                {item.title}
+              </h3>
+              <p class="text-[15px] leading-relaxed text-text-secondary">
+                {item.description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="moving-track-group" data-track-clone aria-hidden="true">
+        {items.map((item, idx) => (
+          <article class={`moving-card ${cardToneClass} flex flex-col justify-between gap-4`}>
+            <span class={`font-serif text-xl font-normal leading-none ${accentClass}`}>
+              {formatNum(idx)}
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class={`font-serif text-lg font-normal leading-snug ${headingClass}`}>
+                {item.title}
+              </h3>
+              <p class="text-[15px] leading-relaxed text-text-secondary">
+                {item.description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrap mt-4">
+    <div class="carousel-controls moving-carousel-controls">
+      <div class="flex items-center gap-2.5">
+        <button type="button" class="carousel-btn" data-track-prev aria-label="Scroll left">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 5 7.5 10l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="carousel-btn"
+          data-track-toggle
+          aria-pressed="false"
+          aria-label="Pause carousel"
+        >
+          <svg data-icon-pause class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4.5" width="2.8" height="11" rx="0.9" />
+            <rect x="11.2" y="4.5" width="2.8" height="11" rx="0.9" />
+          </svg>
+          <svg data-icon-play class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" hidden>
+            <path d="M6.5 4.8a.75.75 0 0 1 1.13-.65l8.2 4.85a.75.75 0 0 1 0 1.3l-8.2 4.85a.75.75 0 0 1-1.13-.65V4.8Z" />
+          </svg>
+        </button>
+
+        <button type="button" class="carousel-btn" data-track-next aria-label="Scroll right">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="m7.5 5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs font-medium text-text-secondary">
+        Hover to pause · Drag to glide
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/carouselTrack";
+</script>

@@ -1,49 +1,48 @@
-# Velocity Strategic Inc.
+# Carrier Exchange
 
-Velocity Strategic Inc. is an Orlando, Florida company that buys trucking corporations and LLCs outright. It pays cash, uses a written purchase agreement, and puts funds in third-party escrow before the agreement is signed.
+Carrier Exchange is an Orlando, Florida family business with 10 years in trucking and 50+ carrier acquisitions completed as both buyer and seller. The firm facilitates whole-company trucking sales through verified due diligence, written credential handovers, and licensed third-party escrow on every deal.
 
-The company is a corporate acquirer for the domestic logistics sector. It does not purchase or broker standalone MC numbers or USDOT numbers detached from a legal entity.
+## Routes
 
-## What Velocity buys
+- `/` — Home overview, Seller vs. Buyer paths, FMCSA whole-company rule, 3-step escrow process, due diligence checks, FAQ, and quote form.
+- `/sellers` — Direct cash offers vs. vetted marketplace listing, NDA confidentiality guarantees, and clean-exit record removals (IRS/EIN, state records, FMCSA, factoring, insurance, accounts).
+- `/buyers` — Whole-entity overview, 9-point safety and financial file verification, escrow protections, and honest expectations for buying an established carrier.
+- `/process` — Three-step escrow sequence, Step 2 credential transfer checklist, and guarantees for both sellers and buyers.
+- `/about` — Company story, mission, experience, neutral role disclosure ("We do / We don't"), and direct-buying transparency.
+- `/quote` — Confidential, no-obligation seller valuation or buyer MC review form and direct contact details.
 
-Velocity buys the entire corporate entity and LLC shares. The company's safety record, insurance history, and unpaid obligations stay with the entity. Handover details are put in writing, from corporate records to the business phone number.
+## FMCSA Compliance Rule
 
-Eligible: corporations and LLCs, provided the same legal entity continues after the sale and ownership changes are reported to FMCSA as required.
+Carrier Exchange does not buy, sell, lease, or transfer standalone MC or USDOT numbers. Every transaction is a whole-company transfer of an LLC or corporation reported to FMCSA:
 
-Not eligible: sole proprietorships. A sole proprietor's USDOT number belongs to the individual, not a separate company, and cannot be sold or transferred.
+"Corporation (or any legal Business Organization): If John, however, forms a corporation (e.g., John Doe, Inc.), John can sell the company and the USDOT Number goes with the company – John Doe, Inc., is a separate legal person from John Doe."
 
-## Escrow
+Source: https://www.fmcsa.dot.gov/newsroom/do-not-sell-purchase-or-lease-usdot-or-mc-number
 
-Every transaction goes through escrow. Funds are deposited into a third-party account before the purchase agreement is signed. The contract specifies what changes hands, when it happens, and the conditions that must be met before funds are released.
+## Three-Step Escrow Process
 
-## Acquisition process
+1. Buyer deposits funds into a licensed, independent escrow service before anything is signed.
+2. Transfer of credentials: corporate documents, FMCSA portal access, insurance records, banking and factoring release letters, load boards and ELD accounts, and business phone/email/domain checked off in writing.
+3. Ownership transfers with the state and FMCSA, and escrow releases funds to the seller (same or next business day).
 
-1. Initial consultation. Discuss goals, current structure, and whether Velocity can move forward before sensitive documents are shared.
-2. File review. Review the corporate file, safety history, insurance, and outstanding obligations. If it fits the criteria, Velocity makes an offer based on the whole company.
-3. Escrow and closing. Funds go into third-party escrow before the agreement is signed. Release happens only when contract conditions are met.
+## Verification & Clean Exit Checklists
 
-## What Velocity reviews before an offer
+Before buying, Carrier Exchange reviews: FreightGuard reports, insurance loss runs, Carrier411 and all CSA BASICs/OOS/crash scores, pending audits, broker blacklists, Motus portal linkage, liens and UCC filings, factoring agreements, and prior ownership history.
 
-- Corporate records: articles of incorporation, LLC operating agreement, ownership structure, outstanding shareholder obligations
-- Safety history: USDOT profile, safety ratings, recent audits, open compliance actions
-- Financial obligations: insurance coverage, outstanding debt, unpaid permits, other financial commitments tied to the entity
+Before/after selling, Carrier Exchange documents clean removal from: IRS/EIN responsible party records, state officer and registered agent filings, FMCSA registration, factoring release letters, insurance policy closures/assignments, and written account handovers.
 
-## Frequently asked questions
+## Frequently Asked Questions
 
-Do you buy just the MC number?
-We acquire the entire entity, including the operating authority, assets, and corporate structure.
-
-Do you pay cash upfront?
-Yes, we provide a cash payment at closing. We believe in straightforward, upfront compensation.
-
-Is the deal escrowed?
-Yes, all transactions are held in a secure escrow account until the transfer is complete.
-
-Do you handle sole proprietorships?
-No, we currently only acquire incorporated entities (LLCs, Corps). Sole proprietorships are not eligible.
+- Who holds the money? A licensed, independent escrow service. Neither Carrier Exchange nor the other party holds the funds.
+- Who do you represent? Neither side. Carrier Exchange verifies, documents, and runs the closing. Each party is free to use their own attorney.
+- Is the quote really free? Yes. No cost, no listing agreement, no obligation.
+- What does it cost? It depends on the deal and is covered on the first call before any commitment.
+- Do you buy companies yourselves? Yes, when they fit. Disclosed in writing before choosing; sellers can always list instead.
+- Do you handle sole proprietorships? No. Only LLCs and corporations.
+- What happens to the drivers? The seller decides, written into the agreement. Nothing changes until closing.
 
 ## Contact
 
-Call and email details are not published yet. The homepage consultation block is the contact destination.
-
-Website: https://velocitystrategic.com
+- Phone: 407.490.1010
+- Email: admin@velostrat.net
+- Website: https://velocitystrategic.com

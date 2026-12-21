@@ -1,42 +1,62 @@
 ---
-import { footerCompany, footerResources, site } from "../data/content";
+import { fmcsaBulletinUrl, navLinks, site } from "../data/content";
 ---
 
-<footer class="bg-velocity-footer-wash py-8 lg:pb-12 lg:pt-20">
-  <div class="page-wrap">
-  <div class="hidden items-start justify-between lg:flex">
-    <div class="flex max-w-[400px] flex-col gap-6">
-      <p class="font-serif text-[28px] leading-none text-text-primary">{site.name}</p>
-      <p class="text-sm leading-body text-text-secondary">
-        Bespoke corporate acquisitions for the domestic logistics sector. Secure cash transfers, legal escrow integration, and absolute regulatory alignment.
-      </p>
-    </div>
-    <div class="flex gap-[100px] text-sm">
-      <div class="flex flex-col gap-4">
-        <p class="font-bold uppercase text-text-accent">Resources</p>
-        {footerResources.map((item) => (
-          <p class="text-text-secondary" aria-disabled="true">{item}</p>
-        ))}
+<footer class="bg-velocity-footer-wash py-12 text-white lg:py-16">
+  <div class="page-wrap flex flex-col gap-10">
+    <div class="flex flex-col justify-between gap-10 lg:flex-row lg:items-start">
+      <div class="flex max-w-[460px] flex-col gap-4">
+        <a href="/" class="font-brand text-xl font-bold leading-none tracking-tight text-white transition-fast hover:opacity-85">
+          {site.name}
+        </a>
+        <p class="text-sm leading-relaxed text-[#b8c5d6]">
+          We do not sell, lease or transfer MC or USDOT numbers. We facilitate the sale of whole trucking companies, with ownership changes reported to FMCSA.
+        </p>
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#b8c5d6]">
+          <span>{site.city}, Florida</span>
+          <span aria-hidden="true">·</span>
+          <a class="font-semibold text-white transition-fast hover:underline" href={site.phoneHref}>{site.phone}</a>
+          <span aria-hidden="true">·</span>
+          <a class="font-semibold text-white transition-fast hover:underline" href={site.emailHref}>{site.email}</a>
+        </p>
       </div>
-      <div class="flex flex-col gap-4">
-        <p class="font-bold uppercase text-text-accent">Company</p>
-        {footerCompany.map((item) => (
-          <p class="text-text-secondary" aria-disabled="true">{item}</p>
-        ))}
-        <a class="text-text-secondary hover:text-text-primary" href="#contact">Contact Us</a>
-      </div>
-    </div>
-  </div>
-  <div class="hidden items-center justify-between pt-16 text-sm text-text-secondary lg:flex">
-    <p>© 2026 {site.name} All rights reserved.</p>
-    <p>Compliance verified in accordance with federal DOT guidelines.</p>
-  </div>
 
-  <div class="flex flex-col gap-6 lg:hidden">
-    <p class="font-serif text-2xl leading-none text-text-primary">{site.name}</p>
-    <p class="text-sm leading-body text-text-secondary">
-      © 2026 {site.name} All rights reserved. Orlando, Florida.
-    </p>
-  </div>
+      <div class="grid grid-cols-2 gap-10 text-sm sm:gap-16">
+        <div class="flex flex-col gap-3">
+          <p class="font-semibold text-white">Pages</p>
+          {navLinks.map((link) => (
+            <a class="text-[#b8c5d6] transition-fast hover:text-white" href={link.href}>
+              {link.label}
+            </a>
+          ))}
+          <a class="text-[#b8c5d6] transition-fast hover:text-white" href="/quote">
+            Free Quote
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <p class="font-semibold text-white">Compliance</p>
+          <a
+            class="text-[#b8c5d6] transition-fast hover:text-white"
+            href={fmcsaBulletinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            FMCSA Authority Notice
+          </a>
+          <a class="text-[#b8c5d6] transition-fast hover:text-white" href="/process">
+            Escrow Closing Process
+          </a>
+          <a class="text-[#b8c5d6] transition-fast hover:text-white" href="/about">
+            Neutral Role Disclosure
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#b8c5d6] sm:flex-row sm:items-center">
+      <p>© 2026 {site.name} All rights reserved.</p>
+      <p>Whole-company trucking acquisitions · Licensed third-party escrow on every deal.</p>
+    </div>
   </div>
 </footer>

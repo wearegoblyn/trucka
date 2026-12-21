@@ -1,45 +1,31 @@
-# Velocity Strategic Inc.
+# Carrier Exchange
 
-> Orlando, Florida company that buys trucking corporations and LLCs outright for cash, with a written purchase agreement and third-party escrow before signing.
+> Orlando, Florida family-run company facilitating whole-company trucking acquisitions for both sellers and buyers, with verified safety and financial files and licensed third-party escrow on every deal.
 
-## About
+## Pages
 
-Velocity Strategic Inc. acquires entire trucking corporate entities and LLC shares. It does not buy standalone MC or USDOT numbers detached from the legal business.
+- Home: https://velocitystrategic.com/
+- Sellers: https://velocitystrategic.com/sellers
+- Buyers: https://velocitystrategic.com/buyers
+- Our Process: https://velocitystrategic.com/process
+- About Us: https://velocitystrategic.com/about
+- Free Quote: https://velocitystrategic.com/quote
 
-- Location: Orlando, Florida
-- Transaction type: Cash purchase of corporations and LLCs
-- Funds: Deposited in third-party escrow before the purchase agreement is signed
-- Eligible entities: Corporations and LLCs
-- Not eligible: Sole proprietorships (USDOT numbers belonging to an individual cannot be sold or transferred)
+## Core Principles
 
-## Regulatory context
+- Whole-company sales only: Carrier Exchange facilitates the sale of LLCs and corporations, with ownership changes reported to FMCSA. It does not sell, buy, lease, or transfer standalone MC or USDOT numbers.
+- Licensed third-party escrow: Buyer deposits funds before signing. Neither Carrier Exchange nor the other party holds funds. Funds release only after written conditions, credentials, and state/FMCSA ownership transfers are met.
+- Neutral closing role: Carrier Exchange verifies companies, gives both sides the same facts, runs closing against a written checklist, and updates EIN, state, and FMCSA records. Each party may use their own attorney.
+- Direct acquisitions disclosed: Carrier Exchange sometimes buys companies directly; direct offers are always disclosed in writing alongside listing options.
 
-FMCSA's March 2026 bulletin distinguishes selling a standalone operating-authority number from a legitimate corporate transaction. Velocity buys the whole company, including operating authority, assets, corporate structure, safety record, insurance history, and unpaid obligations.
+## Regulatory Reference
 
-FMCSA bulletin: https://www.fmcsa.dot.gov/newsroom/do-not-sell-purchase-or-lease-usdot-or-mc-number
-
-## Process
-
-1. Initial consultation — goals, structure, and whether Velocity can proceed
-2. File review — corporate file, safety history, insurance, outstanding obligations
-3. Escrow and closing — funds in escrow before signing; release only when contract conditions are met
-
-## Review checklist
-
-- Corporate records
-- Safety history
-- Financial obligations
-
-## FAQ
-
-- Do you buy just the MC number? No. Velocity acquires the entire entity.
-- Do you pay cash upfront? Yes, cash at closing.
-- Is the deal escrowed? Yes.
-- Do you handle sole proprietorships? No.
+- FMCSA notice ("Do Not Sell, Purchase, or Lease USDOT or MC Number"): https://www.fmcsa.dot.gov/newsroom/do-not-sell-purchase-or-lease-usdot-or-mc-number
+- Eligible entities: Incorporated trucking companies (LLCs and corporations). Sole proprietorships are not eligible.
 
 ## Contact
 
-Phone and email will be published on this page. Until then, use the consultation block on the homepage.
-
-Site: https://velocitystrategic.com
-Full text: https://velocitystrategic.com/llms-full.txt
+- Location: Orlando, Florida
+- Phone: 407.490.1010
+- Email: admin@velostrat.net
+- Full details: https://velocitystrategic.com/llms-full.txt
