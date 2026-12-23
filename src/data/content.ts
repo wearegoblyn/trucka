@@ -69,11 +69,6 @@ export const faqs = [
       "Neither side. We verify, document and run the closing. Each party is free to use their own attorney.",
   },
   {
-    question: "Is the quote really free?",
-    answer:
-      "Yes. No cost, no listing agreement, no obligation. If it isn't a deal we'd do, we tell you why.",
-  },
-  {
     question: "What does it cost?",
     answer:
       "It depends on the deal. We go over it on the first call, before you commit to anything.",

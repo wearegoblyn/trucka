@@ -5,7 +5,7 @@ import Button from "./Button.astro";
 const normalizePath = (p: string) => p.replace(/\/+$/, "") || "/";
 const currentPath = normalizePath(Astro.url.pathname);
 const quoteStyle = currentPath === "/buyers" ? "buyer" : currentPath === "/sellers" ? "seller" : "primary";
-const quoteHref = currentPath === "/buyers" ? "/quote?tab=buyer" : currentPath === "/sellers" ? "/quote?tab=seller" : "/quote";
+const quoteHref = currentPath === "/buyers" ? "/contact?tab=buyer" : currentPath === "/sellers" ? "/contact?tab=seller" : "/contact";
 const mobileQuoteColor =
   currentPath === "/buyers"
     ? "text-buyer-accent"
@@ -53,7 +53,7 @@ const mobileQuoteColor =
     </nav>
 
     <div class="flex items-center gap-2.5">
-      <Button href={quoteHref} label="Free Quote" style={quoteStyle} size="sm" />
+      <Button href={quoteHref} label="Get a Valuation" style={quoteStyle} size="sm" />
       <button
         type="button"
         class="inline-flex size-10 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-text-primary transition-fast hover:border-border-strong lg:hidden"
@@ -100,7 +100,7 @@ const mobileQuoteColor =
         );
       })}
       <a href={quoteHref} class={`py-3 text-[15px] font-semibold ${mobileQuoteColor}`}>
-        Free Quote
+        Get a Valuation
       </a>
     </div>
   </nav>

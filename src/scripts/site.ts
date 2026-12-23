@@ -6,7 +6,7 @@ const QUOTE_COPY = {
     mcPlaceholder: "e.g. 1586626",
     extraLabel: "Timeline",
     options: ["As soon as possible", "Next 1 to 3 months", "Just exploring"],
-    submit: "Request a quote",
+    submit: "Request a valuation",
   },
   buyer: {
     head: "Submit an MC for review",

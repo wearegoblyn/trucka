@@ -4,12 +4,12 @@ Carrier Exchange is an Orlando, Florida family business with 10 years in truckin
 
 ## Routes
 
-- `/` — Home overview, Seller vs. Buyer paths, FMCSA whole-company rule, 3-step escrow process, due diligence checks, FAQ, and quote form.
+- `/` — Home overview, Seller vs. Buyer paths, FMCSA whole-company rule, 3-step escrow process, due diligence checks, FAQ, and valuation form.
 - `/sellers` — Direct cash offers vs. vetted marketplace listing, NDA confidentiality guarantees, and clean-exit record removals (IRS/EIN, state records, FMCSA, factoring, insurance, accounts).
 - `/buyers` — Whole-entity overview, 9-point safety and financial file verification, escrow protections, and honest expectations for buying an established carrier.
 - `/process` — Three-step escrow sequence, Step 2 credential transfer checklist, and guarantees for both sellers and buyers.
 - `/about` — Company story, mission, experience, neutral role disclosure ("We do / We don't"), and direct-buying transparency.
-- `/quote` — Confidential, no-obligation seller valuation or buyer MC review form and direct contact details.
+- `/contact` — Confidential seller valuation or buyer MC review form and direct contact details.
 
 ## FMCSA Compliance Rule
 
@@ -35,7 +35,6 @@ Before/after selling, Carrier Exchange documents clean removal from: IRS/EIN res
 
 - Who holds the money? A licensed, independent escrow service. Neither Carrier Exchange nor the other party holds the funds.
 - Who do you represent? Neither side. Carrier Exchange verifies, documents, and runs the closing. Each party is free to use their own attorney.
-- Is the quote really free? Yes. No cost, no listing agreement, no obligation.
 - What does it cost? It depends on the deal and is covered on the first call before any commitment.
 - Do you buy companies yourselves? Yes, when they fit. Disclosed in writing before choosing; sellers can always list instead.
 - Do you handle sole proprietorships? No. Only LLCs and corporations.
